@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best Friends?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #d9fbe3, #b6f2c2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      opacity: 0.6;
+      animation: floatUp 9s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Minecraft enemy villager (ILLAGER style) */
+    .illager {
+      position: absolute;
+      bottom: 10px;
+      width: 34px;
+      height: 48px;
+      background: #5a5a5a;
+      border-radius: 4px;
+      animation: walk 14s linear infinite;
+    }
+
+    .illager::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 22px;
+      height: 14px;
+      background: #2f2f2f;
+    }
+
+    .illager::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 12px;
+      width: 10px;
+      height: 10px;
+      background: #1f1f1f;
+    }
+
+    @keyframes walk {
+      from { transform: translateX(-60px); }
+      to { transform: translateX(110vw); }
+    }
+
+    /* Card */
+    .card {
+      width: 420px;
+      background: white;
+      padding: 40px;
+      border-radius: 22px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+      color: #2d3a2f;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #4a5a4d;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .button-area {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #3cb371;
+      color: white;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+    }
+
+    #noBtn {
+      background-color: #e0e0e0;
+      color: #333;
+      top: 0;
+      right: 20px;
+    }
+
+    .final-message {
+      font-size: 1.4rem;
+      color: #3cb371;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hearts -->
+  <script>
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💚";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 6 + "s";
+      heart.style.fontSize = Math.random() * 10 + 16 + "px";
+      document.body.appendChild(heart);
+    }
+
+    // Enemy villagers (illagers)
+    for (let i = 0; i < 5; i++) {
+      const illager = document.createElement("div");
+      illager.className = "illager";
+      illager.style.animationDelay = i * 2 + "s";
+      illager.style.bottom = Math.random() * 80*
